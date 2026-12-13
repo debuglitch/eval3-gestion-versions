@@ -2,6 +2,7 @@
 # Petit programme de test pour l'exercice de gestion de versions (GitHub Desktop).
 # Auteur : Amine Si Ammour
 # Il calcule la moyenne d'une liste de notes et l'affiche.
+# Modification (branche1) : ajout de la fonction afficher_mention().
 
 
 def calculer_moyenne(notes):
@@ -9,6 +10,18 @@ def calculer_moyenne(notes):
     if len(notes) == 0:
         return 0
     return sum(notes) / len(notes)
+
+
+def afficher_mention(moyenne):
+    """Retourne une petite mention selon la moyenne obtenue."""
+    if moyenne >= 90:
+        return "Excellent travail!"
+    elif moyenne >= 75:
+        return "Très bien, continue comme ça."
+    elif moyenne >= 60:
+        return "Réussi, mais il y a place à l'amélioration."
+    else:
+        return "Échec, il faut retravailler la matière."
 
 
 def main():
@@ -19,6 +32,7 @@ def main():
 
     print("Notes :", notes)
     print(f"Moyenne : {moyenne:.1f}")
+    print("Mention :", afficher_mention(moyenne))
 
 
 if __name__ == "__main__":
